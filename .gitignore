@@ -1,0 +1,9 @@
+# Generated diagnostic output files
+Diagnosis Collector/output/
+
+# Python cache files — created automatically by the interpreter
+__pycache__/
+*.pyc
+
+# VS Code workspace settings — machine-specific, not project-specific
+.vscode/
