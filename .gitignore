@@ -1,6 +1,7 @@
 # Generated diagnostic output files
 Diagnosis Collector/output/
-Workflow Visualizer/output/
+Visualizer/output/
+Dashboard/output/
 
 # Python cache files — created automatically by the interpreter
 __pycache__/
