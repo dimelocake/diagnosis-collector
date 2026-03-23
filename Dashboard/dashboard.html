@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Diagnosis Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+        <header>
+        <h1>System Diagnostic Dashboard</h1>
+        <p id="timestamp">Loading...</p>
+    </header>
+
+    <div class="summary-row">
+        <div class="summary-card">
+            <div class="label">CPU Usage</div>
+            <div class="value" id="cpu-value">—<span>%</span></div>
+        </div>
+        <div class="summary-card">
+            <div class="label">RAM Used</div>
+            <div class="value" id="ram-used">—<span> GB</span></div>
+        </div>
+        <div class="summary-card">
+            <div class="label">RAM Available</div>
+            <div class="value" id="ram-available">—<span> GB</span></div>
+        </div>
+        <div class="summary-card">
+            <div class="label">RAM Usage</div>
+            <div class="value" id="ram-percent">—<span>%</span></div>
+        </div>
+    </div>
+
+    <div class="charts-row">
+        <div class="chart-card">
+            <h2>CPU Usage</h2>
+            <canvas id="cpu-chart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h2>RAM Usage</h2>
+            <canvas id="ram-chart"></canvas>
+        </div>
+    </div>
+
+    <p class="section-title">Top Processes by Memory</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Process</th>
+                <th>PID</th>
+                <th>Memory %</th>
+                <th>CPU %</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="process-table-body">
+        </tbody>
+    </table>
+
+    <div class="graph-card">
+        <p class="section-title">Workflow Graph</p>
+        <img id="workflow-graph" src="" alt="Workflow graph not found — run visualizer.py first">
+    </div>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
