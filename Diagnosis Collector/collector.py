@@ -90,6 +90,13 @@ def collect_diagnostics():
         json.dump(diagnostics, f, indent=4, default=str)
 
     print(f"Diagnostics saved to {filename}")
+
+    # Write index.json so the dashboard can find the latest file without parsing directory listings
+  
+    index_path = os.path.join(output_dir, "index.json")
+    with open(index_path, "w") as f:
+        json.dump({"latest": os.path.basename(filename)}, f)
+
     return diagnostics
 
 if __name__ == "__main__":

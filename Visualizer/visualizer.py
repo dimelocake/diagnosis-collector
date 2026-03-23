@@ -127,24 +127,24 @@ def build_graph(data):
                 cpu = proc["cpu_percent"]
                 status = proc["status"]
 
-            #Map memory % to color intensity
-            intensity = int(200 - (mem / 100) * 150)
-            fillcolor = f"#{intensity:02x}{intensity:02x}ff"
+                #Map memory % to color intensity
+                intensity = int(200 - (mem / 100) * 150)
+                fillcolor = f"#{intensity:02x}{intensity:02x}ff"
 
-            # Dark fill white text, and viceversa
-            fontcolor = "white" if intensity < 128 else "#1a1a2e"
+                # Dark fill white text, and viceversa
+                fontcolor = "white" if intensity < 128 else "#1a1a2e"
 
-            node_label = f"PID: {pid}\nMEM: {mem}%  CPU: {cpu}%\n{status}"
+                node_label = f"PID: {pid}\nMEM: {mem}%  CPU: {cpu}%\n{status}"
 
-            cluster.node(
-                str(pid),
-                label=node_label,
-                fillcolor=fillcolor,
-                fontcolor=fontcolor,
-            )
+                cluster.node(
+                    str(pid),
+                    label=node_label,
+                    fillcolor=fillcolor,
+                    fontcolor=fontcolor,
+                )
 
-            # Edge from process to hub -- direction is consumption
-            dot.edge(str(pid), "hub", arrowhead="vee")
+                # Edge from process to hub -- direction is consumption
+                dot.edge(str(pid), "hub", arrowhead="vee")
 
     # Save output next to script -- location independent
     base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -157,6 +157,12 @@ def build_graph(data):
     dot.render(output_path, format="png", cleanup=True)
 
     print(f"Graph saved to {output_path}.png")
+
+    # Write index.json so the dashboard can find the latest graph
+    index_path = os.path.join(output_dir, "index.json")
+    with open(index_path, "w") as f:
+        json.dump({"latest": os.path.basename(f"{output_path}.png")}, f)
+
     return f"{output_path}.png"
 
 if __name__ == "__main__":
