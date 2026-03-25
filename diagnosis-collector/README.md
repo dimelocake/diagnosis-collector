@@ -31,7 +31,7 @@ a process table, and the workflow graph that opens in any browser, no setup nece
 
 # 3. Start the local server and open the dashboard
 
-# 4. Open http://localhost:8000/Dashboard/dashboard.html
+# 4. Open http://localhost:8000
 
 
 ## Tech Stack
